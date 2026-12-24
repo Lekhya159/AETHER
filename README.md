@@ -140,7 +140,7 @@ The API returns `202` after broker acknowledgement, not after database persisten
 
 ## Validation
 
-- **GitHub Actions:** the latest completed CI run before this README-only update passed **31 unit tests** on Ubuntu / Python 3.13.18. [View that run](https://github.com/Lekhya159/AETHER/actions/runs/51535596083). A workflow was triggered for the current documentation commit; its status should be checked separately.
+- **GitHub Actions:** the most recent completed CI run before this README refresh passed **31 unit tests** on Ubuntu / Python 3.13.18. [View that run](https://github.com/Lekhya159/AETHER/actions/runs/51536041032). A workflow was triggered for the current documentation commit; its status should be checked separately.
 - **Integration and fault test code:** present under `tests/integration/` and `tests/fault_injection/`; these require a running local stack and, for broker/database outage cases, configured stop/start commands.
 - **Benchmark status:** the full-system report is **not an overall pass** because of the concurrency-64 failure shown above.
 
