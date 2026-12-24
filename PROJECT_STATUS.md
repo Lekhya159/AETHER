@@ -1,43 +1,63 @@
-# Project status (24 December 2026)
+# AETHER — Project Status
 
-## Verification
+**Snapshot: 24 December 2026**
 
-The source has received a static Python syntax check: all 46 Python files parsed successfully.
-No services, unit tests, integration tests, fault tests, or benchmarks have been executed.
-Runtime behaviour therefore remains unverified.
+AETHER is a Python distributed event-processing project with a FastAPI gateway, gRPC ingestion, Kafka-backed processing workers, two logical PostgreSQL shards, Redis query caching, Prometheus instrumentation, and a local HTML/CSS dashboard.
 
-## Included
+## Verification snapshot
 
-Python API gateway, gRPC ingestion service, Kafka processing workers, PostgreSQL shard
-storage, Redis query cache, retry and circuit-breaker logic, metrics and tracing, FastAPI
-web UI (server-rendered HTML and CSS), simulator, flowcharts, setup scripts, tests,
-benchmarks, and documentation.
+| Area | Evidence in the repository |
+|---|---|
+| GitHub Actions unit job | **31 passed** on the last completed CI run before the latest README-only update |
+| Five-minute sustained workload | **1,334,800 events**, 4,446.32 events/s, 0% reported event error |
+| Thirty-minute soak | **8,257,300 events**, 4,586.91 events/s, 0% reported event error |
+| Concurrency 8 / 16 / 32 | 0% reported event error in the saved full-suite run |
+| Concurrency 64 | **Failed**: 84.109% event error rate, 28,385 failed requests |
+| Fault-injection artifact | Seven scenario records in `results/faults.jsonl`; all report zero lost events |
+| Full-suite result | **FAILED overall** (`overall_passed: false`) because concurrency 64 did not meet the zero-error criterion |
+
+CI history: [completed unit workflow run](https://github.com/Lekhya159/AETHER/actions/runs/51535596083). The latest README commit triggers a new documentation-only CI run; see GitHub Actions for its current state.
+
+## Implemented components
+
+- FastAPI gateway with role-based API-key checks, rate limiting, request IDs, and routing.
+- Python gRPC ingestion service using `grpc.aio`.
+- Kafka publishing and consumer workers using `aiokafka`.
+- PostgreSQL inserts and queries across two configured logical shards.
+- Deterministic FNV-1a routing through 64 virtual partitions.
+- Redis cache-aside reads and generation-based cache invalidation.
+- Retries, circuit breakers, backpressure, and dead-letter handling.
+- Prometheus metrics and optional OpenTelemetry tracing.
+- Local server-rendered HTML/CSS dashboard and event simulator.
+- Unit, integration, and fault-injection test code plus benchmark runners.
 
 ## Not included
 
-- Docker, Docker Compose, or Kubernetes
-- Go, C++, or NiceGUI
-- JavaScript frontend code
-- Physical database or broker replication
-- TLS, a second gateway instance, or an external load balancer
-- Dynamic service discovery
-- Benchmark or failure-recovery results
+- Docker, Docker Compose, or Kubernetes deployment.
+- Go/franz-go, C++, or JavaScript frontend.
+- Physical PostgreSQL or Kafka replication.
+- TLS, an external load balancer, or dynamic service discovery.
+- Exactly-once event processing.
 
-## Runtime prerequisites
+PostgreSQL, Kafka, and Redis are external prerequisites. `scripts/stack.py` starts local Python services only.
 
-- Python 3.11 or newer
-- PostgreSQL 14 or newer
-- A Kafka-compatible broker at the configured `KAFKA_BROKERS` address
-- Redis at the configured `REDIS_URL` address
+## Known constraints
 
-The bootstrap script installs Python packages and provisions PostgreSQL objects. It does not
-install or start PostgreSQL, Kafka, or Redis. Configure `.env` before the second bootstrap run.
+- The default two PostgreSQL shard databases share one PostgreSQL server; they are logical shards, not separate failure domains.
+- Kafka topics are created with replication factor 1.
+- The gateway runs as one process by default.
+- The gateway has a measured capacity issue at client concurrency 64; the saved run showed 98.30% of one logical CPU core used by the gateway. The root cause has not been conclusively established.
+- The dashboard has no authentication and must remain bound to localhost.
+- Redis rate limiting fails open when Redis is unavailable; query reads can bypass the cache.
+- The recorded benchmarks are local workload results, not production SLAs.
 
-## Known limitations / checks still required
+## Evidence files
 
-- The web UI has no login and must remain bound to localhost.
-- The live view refreshes its frame every two seconds; CSS animations restart on refresh.
-- Windows process startup and graceful shutdown need an actual Windows run-through.
-- Kafka topic creation, consumer lag monitoring, Redis behaviour, and database recovery
-  need integration testing against the selected local service versions.
-- Fault-test timing may need adjustment on slower machines.
+- `results/sustained.jsonl`
+- `results/full_suite/summary.json`
+- `results/full_suite/kafka_lag_samples.jsonl`
+- `results/bench.jsonl`
+- `results/faults.jsonl`
+- `benchmarks/sustained.py`
+- `benchmarks/full_suite.py`
+- `benchmarks/bench.py`
