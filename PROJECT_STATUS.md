@@ -16,7 +16,7 @@ AETHER is a Python distributed event-processing project with a FastAPI gateway, 
 | Fault-injection artifact | Seven scenario records in `results/faults.jsonl`; all report zero lost events |
 | Full-suite result | **FAILED overall** (`overall_passed: false`) because concurrency 64 did not meet the zero-error criterion |
 
-CI history: [completed unit workflow run](https://github.com/Lekhya159/AETHER/actions/runs/51535596083). The latest README commit triggers a new documentation-only CI run; see GitHub Actions for its current state.
+CI history: [completed unit workflow run](https://github.com/Lekhya159/AETHER/actions/runs/51536041032). The latest README commit triggers a new documentation-only CI run; see GitHub Actions for its current state.
 
 ## Implemented components
 
