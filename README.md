@@ -63,7 +63,7 @@ Interactive docs: http://127.0.0.1:8080/docs. Send `X-API-Key` with a value from
 
 `202` lists `accepted` and `rejected` IDs. Retry anything not accepted **with the same
 `event_id`**; it cannot be stored twice. The gRPC interface is
-`shared/schemas/aether.proto` (port 50051, header `x-internal-token`, internal use).
+`shared/schemas/aether.proto` (port 55051 by default, header `x-internal-token`, internal use).
 
 ## Test
 

@@ -92,7 +92,7 @@ def test_concurrent_requests(api):
 
 
 def test_grpc_requires_token_and_reports_per_event(api):
-    with grpc.insecure_channel("127.0.0.1:50051") as channel:
+    with grpc.insecure_channel("127.0.0.1:55051") as channel:
         stub = aether_pb2_grpc.IngestionStub(channel)
         request = aether_pb2.PublishRequest(events=[
             aether_pb2.Event(event_type=new_type("it.grpc"), source="test"),

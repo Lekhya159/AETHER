@@ -25,7 +25,7 @@ WORKERS = int(config.get("PROCESSING_REPLICAS", "2"))
 @pytest.fixture(scope="module", autouse=True)
 def running():
     try:
-        httpx.get(BASE + "/healthz", timeout=3, trust_env=False).raise_for_status()
+        httpx.get(BASE + "/readyz", timeout=3, trust_env=False).raise_for_status()
     except httpx.HTTPError:
         pytest.skip("INFRASTRUCTURE: stack not running; run 'python scripts/stack.py up'")
     yield

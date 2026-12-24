@@ -34,7 +34,7 @@ for name, breaker in breakers.items():
 async def lifespan(app: FastAPI):
     # round_robin over every listed address, so ingestion replicas share load.
     channel = grpc.aio.insecure_channel(
-        env("INGESTION_TARGET", "ipv4:127.0.0.1:50051"),
+        env("INGESTION_TARGET", "ipv4:127.0.0.1:55051"),
         options=[("grpc.lb_policy_name", "round_robin"), ("grpc.max_send_message_length", 40 << 20),
                  ("grpc.max_reconnect_backoff_ms", 2000), ("grpc.dns_min_time_between_resolutions_ms", 1000)])
     redis = Redis.from_url(env("REDIS_URL"), socket_timeout=0.5, socket_connect_timeout=0.5)

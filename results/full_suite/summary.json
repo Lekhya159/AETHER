@@ -1,0 +1,1577 @@
+{
+  "suite": "AETHER full-system benchmark",
+  "started_at": "2026-12-23T23:39:12.305119+00:00",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "logical_cpus": 16,
+    "ram_gb": 23.69
+  },
+  "phases": [
+    {
+      "phase": "scale_c8",
+      "wall_seconds_including_drain": 124.14,
+      "duration_seconds": 120,
+      "concurrency": 8,
+      "batch_size": 100,
+      "benchmark_result": {
+        "timestamp": "2026-12-23T23:41:17.004355+00:00",
+        "benchmark": "sustained_load",
+        "event_type": "sustained.c10c643906",
+        "host": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "logical_cpus": 16,
+          "ram_gb": 23.7
+        },
+        "configuration": {
+          "duration_seconds": 120,
+          "window_seconds": 60,
+          "client_concurrency": 8,
+          "batch_size": 100,
+          "processing_replicas": "2",
+          "kafka_partitions": "6",
+          "worker_concurrency": "8",
+          "worker_batch_size": "200"
+        },
+        "load": {
+          "actual_seconds": 120.3,
+          "requests": 5392,
+          "accepted": 539200,
+          "rejected": 0,
+          "failed_requests": 0,
+          "accepted_events_per_second": 4482.28,
+          "event_error_rate": 0.0,
+          "windows": [
+            {
+              "window": 1,
+              "duration_seconds": 60,
+              "requests": 2694,
+              "accepted": 269400,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4490.0,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2694,
+                "mean": 176.16,
+                "median": 182.03,
+                "p95": 193.67,
+                "p99": 199.46
+              }
+            },
+            {
+              "window": 2,
+              "duration_seconds": 60,
+              "requests": 2698,
+              "accepted": 269800,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4496.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2698,
+                "mean": 177.98,
+                "median": 183.46,
+                "p95": 197.08,
+                "p99": 207.52
+              }
+            }
+          ]
+        },
+        "drain": {
+          "completed": true,
+          "processed_count_from_aggregate_api": 539200,
+          "accepted_count": 539200,
+          "seconds_to_drain": 2.45,
+          "timeout_seconds": 1800
+        },
+        "processing_database_summary": {
+          "processed_events": 539200,
+          "mean_processing_delay_ms_weighted": 162.32,
+          "per_shard_delay_ms": [
+            {
+              "processed": 269600,
+              "p50": 173.16,
+              "p95": 189.99,
+              "p99": 195.37
+            },
+            {
+              "processed": 269600,
+              "p50": 173.72,
+              "p95": 190.7,
+              "p99": 195.92
+            }
+          ]
+        },
+        "application_process_resources": {
+          "processing-0": {
+            "measured_pids": [
+              5444
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 10.72,
+            "peak_rss_mb": 69.07
+          },
+          "processing-1": {
+            "measured_pids": [
+              24652
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 10.55,
+            "peak_rss_mb": 68.52
+          },
+          "ingestion-0": {
+            "measured_pids": [
+              41712
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 22.41,
+            "peak_rss_mb": 66.48
+          },
+          "query-0": {
+            "measured_pids": [
+              44408
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 0.09,
+            "peak_rss_mb": 67.38
+          },
+          "gateway-0": {
+            "measured_pids": [
+              43628
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 15.68,
+            "peak_rss_mb": 78.74
+          }
+        },
+        "notes": [
+          "Kafka consumer lag is not directly sampled by this runner; use Kafka consumer-group tooling separately.",
+          "CPU is average percent of one logical CPU core for each AETHER application process.",
+          "Processing-delay percentiles are reported per PostgreSQL shard, not pooled across shards.",
+          "The event error rate counts rejected events plus every event in a failed batch; HTTP success alone is not treated as full batch acceptance."
+        ]
+      },
+      "kafka_lag": {
+        "samples": 51,
+        "max_observed_group_lag": 324.0,
+        "last_sample": {
+          "timestamp": "2026-12-23T23:41:15.223019+00:00",
+          "workers": {
+            "processing-0": {
+              "partition_lag": {
+                "3": 29.0,
+                "5": 37.0,
+                "1": 48.0
+              },
+              "total_lag": 114.0,
+              "assigned_partitions": 3
+            },
+            "processing-1": {
+              "partition_lag": {
+                "4": 0.0,
+                "0": 0.0,
+                "2": 0.0
+              },
+              "total_lag": 0.0,
+              "assigned_partitions": 3
+            }
+          }
+        },
+        "sample_file": "C:\\AETHER\\results\\full_suite\\kafka_lag_samples.jsonl"
+      },
+      "log": "C:\\AETHER\\results\\full_suite\\scale_c8.log"
+    },
+    {
+      "phase": "scale_c16",
+      "wall_seconds_including_drain": 122.98,
+      "duration_seconds": 120,
+      "concurrency": 16,
+      "batch_size": 100,
+      "benchmark_result": {
+        "timestamp": "2026-12-23T23:43:19.980698+00:00",
+        "benchmark": "sustained_load",
+        "event_type": "sustained.319c5dab36",
+        "host": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "logical_cpus": 16,
+          "ram_gb": 23.7
+        },
+        "configuration": {
+          "duration_seconds": 120,
+          "window_seconds": 60,
+          "client_concurrency": 16,
+          "batch_size": 100,
+          "processing_replicas": "2",
+          "kafka_partitions": "6",
+          "worker_concurrency": "8",
+          "worker_batch_size": "200"
+        },
+        "load": {
+          "actual_seconds": 120.39,
+          "requests": 5397,
+          "accepted": 539700,
+          "rejected": 0,
+          "failed_requests": 0,
+          "accepted_events_per_second": 4482.89,
+          "event_error_rate": 0.0,
+          "windows": [
+            {
+              "window": 1,
+              "duration_seconds": 60,
+              "requests": 2649,
+              "accepted": 264900,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4415.0,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2649,
+                "mean": 355.49,
+                "median": 363.15,
+                "p95": 390.32,
+                "p99": 400.41
+              }
+            },
+            {
+              "window": 2,
+              "duration_seconds": 60,
+              "requests": 2748,
+              "accepted": 274800,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4580.0,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2748,
+                "mean": 351.11,
+                "median": 359.57,
+                "p95": 379.61,
+                "p99": 387.63
+              }
+            }
+          ]
+        },
+        "drain": {
+          "completed": true,
+          "processed_count_from_aggregate_api": 539700,
+          "accepted_count": 539700,
+          "seconds_to_drain": 1.28,
+          "timeout_seconds": 1800
+        },
+        "processing_database_summary": {
+          "processed_events": 539700,
+          "mean_processing_delay_ms_weighted": 336.35,
+          "per_shard_delay_ms": [
+            {
+              "processed": 269850,
+              "p50": 329.37,
+              "p95": 374.59,
+              "p99": 387.63
+            },
+            {
+              "processed": 269850,
+              "p50": 330.3,
+              "p95": 375.35,
+              "p99": 388.38
+            }
+          ]
+        },
+        "application_process_resources": {
+          "processing-0": {
+            "measured_pids": [
+              5444
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 12.33,
+            "peak_rss_mb": 69.64
+          },
+          "processing-1": {
+            "measured_pids": [
+              24652
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 12.2,
+            "peak_rss_mb": 68.73
+          },
+          "ingestion-0": {
+            "measured_pids": [
+              41712
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 26.97,
+            "peak_rss_mb": 67.79
+          },
+          "query-0": {
+            "measured_pids": [
+              44408
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 0.06,
+            "peak_rss_mb": 67.53
+          },
+          "gateway-0": {
+            "measured_pids": [
+              43628
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 18.61,
+            "peak_rss_mb": 83.27
+          }
+        },
+        "notes": [
+          "Kafka consumer lag is not directly sampled by this runner; use Kafka consumer-group tooling separately.",
+          "CPU is average percent of one logical CPU core for each AETHER application process.",
+          "Processing-delay percentiles are reported per PostgreSQL shard, not pooled across shards.",
+          "The event error rate counts rejected events plus every event in a failed batch; HTTP success alone is not treated as full batch acceptance."
+        ]
+      },
+      "kafka_lag": {
+        "samples": 49,
+        "max_observed_group_lag": 219.0,
+        "last_sample": {
+          "timestamp": "2026-12-23T23:43:18.960091+00:00",
+          "workers": {
+            "processing-0": {
+              "partition_lag": {
+                "3": 27.0,
+                "5": 36.0,
+                "1": 48.0
+              },
+              "total_lag": 111.0,
+              "assigned_partitions": 3
+            },
+            "processing-1": {
+              "partition_lag": {
+                "4": 29.0,
+                "0": 29.0,
+                "2": 42.0
+              },
+              "total_lag": 100.0,
+              "assigned_partitions": 3
+            }
+          }
+        },
+        "sample_file": "C:\\AETHER\\results\\full_suite\\kafka_lag_samples.jsonl"
+      },
+      "log": "C:\\AETHER\\results\\full_suite\\scale_c16.log"
+    },
+    {
+      "phase": "scale_c32",
+      "wall_seconds_including_drain": 123.94,
+      "duration_seconds": 120,
+      "concurrency": 32,
+      "batch_size": 100,
+      "benchmark_result": {
+        "timestamp": "2026-12-23T23:45:23.926088+00:00",
+        "benchmark": "sustained_load",
+        "event_type": "sustained.53e8c46995",
+        "host": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "logical_cpus": 16,
+          "ram_gb": 23.7
+        },
+        "configuration": {
+          "duration_seconds": 120,
+          "window_seconds": 60,
+          "client_concurrency": 32,
+          "batch_size": 100,
+          "processing_replicas": "2",
+          "kafka_partitions": "6",
+          "worker_concurrency": "8",
+          "worker_batch_size": "200"
+        },
+        "load": {
+          "actual_seconds": 120.7,
+          "requests": 5421,
+          "accepted": 542100,
+          "rejected": 0,
+          "failed_requests": 0,
+          "accepted_events_per_second": 4491.19,
+          "event_error_rate": 0.0,
+          "windows": [
+            {
+              "window": 1,
+              "duration_seconds": 60,
+              "requests": 2672,
+              "accepted": 267200,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4453.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2672,
+                "mean": 694.64,
+                "median": 694.1,
+                "p95": 744.65,
+                "p99": 760.14
+              }
+            },
+            {
+              "window": 2,
+              "duration_seconds": 60,
+              "requests": 2749,
+              "accepted": 274900,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4581.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2749,
+                "mean": 705.71,
+                "median": 700.39,
+                "p95": 749.11,
+                "p99": 765.98
+              }
+            }
+          ]
+        },
+        "drain": {
+          "completed": true,
+          "processed_count_from_aggregate_api": 542100,
+          "accepted_count": 542100,
+          "seconds_to_drain": 2.02,
+          "timeout_seconds": 1800
+        },
+        "processing_database_summary": {
+          "processed_events": 542100,
+          "mean_processing_delay_ms_weighted": 690.11,
+          "per_shard_delay_ms": [
+            {
+              "processed": 271050,
+              "p50": 685.14,
+              "p95": 737.98,
+              "p99": 811.4
+            },
+            {
+              "processed": 271050,
+              "p50": 685.64,
+              "p95": 738.59,
+              "p99": 813.78
+            }
+          ]
+        },
+        "application_process_resources": {
+          "processing-0": {
+            "measured_pids": [
+              5444
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 10.24,
+            "peak_rss_mb": 72.62
+          },
+          "processing-1": {
+            "measured_pids": [
+              24652
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 9.53,
+            "peak_rss_mb": 71.88
+          },
+          "ingestion-0": {
+            "measured_pids": [
+              41712
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 20.21,
+            "peak_rss_mb": 69.14
+          },
+          "query-0": {
+            "measured_pids": [
+              44408
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 0.01,
+            "peak_rss_mb": 67.53
+          },
+          "gateway-0": {
+            "measured_pids": [
+              43628
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 15.07,
+            "peak_rss_mb": 89.65
+          }
+        },
+        "notes": [
+          "Kafka consumer lag is not directly sampled by this runner; use Kafka consumer-group tooling separately.",
+          "CPU is average percent of one logical CPU core for each AETHER application process.",
+          "Processing-delay percentiles are reported per PostgreSQL shard, not pooled across shards.",
+          "The event error rate counts rejected events plus every event in a failed batch; HTTP success alone is not treated as full batch acceptance."
+        ]
+      },
+      "kafka_lag": {
+        "samples": 52,
+        "max_observed_group_lag": 2086.0,
+        "last_sample": {
+          "timestamp": "2026-12-23T23:45:21.801300+00:00",
+          "workers": {
+            "processing-0": {
+              "partition_lag": {
+                "3": 27.0,
+                "5": 33.0,
+                "1": 48.0
+              },
+              "total_lag": 108.0,
+              "assigned_partitions": 3
+            },
+            "processing-1": {
+              "partition_lag": {
+                "4": 32.0,
+                "0": 29.0,
+                "2": 43.0
+              },
+              "total_lag": 104.0,
+              "assigned_partitions": 3
+            }
+          }
+        },
+        "sample_file": "C:\\AETHER\\results\\full_suite\\kafka_lag_samples.jsonl"
+      },
+      "log": "C:\\AETHER\\results\\full_suite\\scale_c32.log"
+    },
+    {
+      "phase": "scale_c64",
+      "wall_seconds_including_drain": 123.95,
+      "duration_seconds": 120,
+      "concurrency": 64,
+      "batch_size": 100,
+      "benchmark_result": {
+        "timestamp": "2026-12-23T23:47:27.828683+00:00",
+        "benchmark": "sustained_load",
+        "event_type": "sustained.4a9001cad9",
+        "host": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "logical_cpus": 16,
+          "ram_gb": 23.7
+        },
+        "configuration": {
+          "duration_seconds": 120,
+          "window_seconds": 60,
+          "client_concurrency": 64,
+          "batch_size": 100,
+          "processing_replicas": "2",
+          "kafka_partitions": "6",
+          "worker_concurrency": "8",
+          "worker_batch_size": "200"
+        },
+        "load": {
+          "actual_seconds": 121.28,
+          "requests": 33748,
+          "accepted": 536300,
+          "rejected": 0,
+          "failed_requests": 28385,
+          "accepted_events_per_second": 4421.93,
+          "event_error_rate": 0.84109,
+          "windows": [
+            {
+              "window": 1,
+              "duration_seconds": 60,
+              "requests": 20577,
+              "accepted": 265200,
+              "rejected": 0,
+              "failed_requests": 17925,
+              "accepted_events_per_second": 4420.0,
+              "event_error_rate": 0.87112,
+              "api_latency_ms": {
+                "count": 20577,
+                "mean": 174.9,
+                "median": 31.42,
+                "p95": 1123.91,
+                "p99": 1225.0
+              }
+            },
+            {
+              "window": 2,
+              "duration_seconds": 60,
+              "requests": 13171,
+              "accepted": 271100,
+              "rejected": 0,
+              "failed_requests": 10460,
+              "accepted_events_per_second": 4518.33,
+              "event_error_rate": 0.79417,
+              "api_latency_ms": {
+                "count": 13171,
+                "mean": 295.84,
+                "median": 65.88,
+                "p95": 1217.82,
+                "p99": 1268.51
+              }
+            }
+          ]
+        },
+        "drain": {
+          "completed": true,
+          "processed_count_from_aggregate_api": 536300,
+          "accepted_count": 536300,
+          "seconds_to_drain": 1.17,
+          "timeout_seconds": 1800
+        },
+        "processing_database_summary": {
+          "processed_events": 536300,
+          "mean_processing_delay_ms_weighted": 1080.68,
+          "per_shard_delay_ms": [
+            {
+              "processed": 268150,
+              "p50": 1093.55,
+              "p95": 1164.21,
+              "p99": 1249.95
+            },
+            {
+              "processed": 268150,
+              "p50": 1094.4,
+              "p95": 1165.12,
+              "p99": 1253.73
+            }
+          ]
+        },
+        "application_process_resources": {
+          "processing-0": {
+            "measured_pids": [
+              5444
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 13.17,
+            "peak_rss_mb": 72.66
+          },
+          "processing-1": {
+            "measured_pids": [
+              24652
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 11.92,
+            "peak_rss_mb": 71.89
+          },
+          "ingestion-0": {
+            "measured_pids": [
+              41712
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 52.22,
+            "peak_rss_mb": 73.19
+          },
+          "query-0": {
+            "measured_pids": [
+              44408
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 0.03,
+            "peak_rss_mb": 67.61
+          },
+          "gateway-0": {
+            "measured_pids": [
+              43628
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 98.3,
+            "peak_rss_mb": 103.87
+          }
+        },
+        "notes": [
+          "Kafka consumer lag is not directly sampled by this runner; use Kafka consumer-group tooling separately.",
+          "CPU is average percent of one logical CPU core for each AETHER application process.",
+          "Processing-delay percentiles are reported per PostgreSQL shard, not pooled across shards.",
+          "The event error rate counts rejected events plus every event in a failed batch; HTTP success alone is not treated as full batch acceptance."
+        ]
+      },
+      "kafka_lag": {
+        "samples": 48,
+        "max_observed_group_lag": 317.0,
+        "last_sample": {
+          "timestamp": "2026-12-23T23:47:26.327193+00:00",
+          "workers": {
+            "processing-0": {
+              "partition_lag": {
+                "3": 29.0,
+                "5": 37.0,
+                "1": 48.0
+              },
+              "total_lag": 114.0,
+              "assigned_partitions": 3
+            },
+            "processing-1": {
+              "partition_lag": {
+                "4": 32.0,
+                "0": 29.0,
+                "2": 43.0
+              },
+              "total_lag": 104.0,
+              "assigned_partitions": 3
+            }
+          }
+        },
+        "sample_file": "C:\\AETHER\\results\\full_suite\\kafka_lag_samples.jsonl"
+      },
+      "log": "C:\\AETHER\\results\\full_suite\\scale_c64.log"
+    },
+    {
+      "phase": "soak_30m",
+      "wall_seconds_including_drain": 1855.02,
+      "duration_seconds": 1800,
+      "concurrency": 8,
+      "batch_size": 100,
+      "benchmark_result": {
+        "timestamp": "2026-12-24T00:20:30.488900+00:00",
+        "benchmark": "sustained_load",
+        "event_type": "sustained.f7e51e284b",
+        "host": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "logical_cpus": 16,
+          "ram_gb": 23.7
+        },
+        "configuration": {
+          "duration_seconds": 1800,
+          "window_seconds": 60,
+          "client_concurrency": 8,
+          "batch_size": 100,
+          "processing_replicas": "2",
+          "kafka_partitions": "6",
+          "worker_concurrency": "8",
+          "worker_batch_size": "200"
+        },
+        "load": {
+          "actual_seconds": 1800.19,
+          "requests": 82573,
+          "accepted": 8257300,
+          "rejected": 0,
+          "failed_requests": 0,
+          "accepted_events_per_second": 4586.91,
+          "event_error_rate": 0.0,
+          "windows": [
+            {
+              "window": 1,
+              "duration_seconds": 60,
+              "requests": 2593,
+              "accepted": 259300,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4321.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2593,
+                "mean": 182.71,
+                "median": 188.79,
+                "p95": 202.31,
+                "p99": 211.17
+              }
+            },
+            {
+              "window": 2,
+              "duration_seconds": 60,
+              "requests": 2623,
+              "accepted": 262300,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4371.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2623,
+                "mean": 182.51,
+                "median": 188.58,
+                "p95": 202.0,
+                "p99": 210.11
+              }
+            },
+            {
+              "window": 3,
+              "duration_seconds": 60,
+              "requests": 2698,
+              "accepted": 269800,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4496.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2698,
+                "mean": 177.35,
+                "median": 182.6,
+                "p95": 196.54,
+                "p99": 205.49
+              }
+            },
+            {
+              "window": 4,
+              "duration_seconds": 60,
+              "requests": 2720,
+              "accepted": 272000,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4533.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2720,
+                "mean": 175.96,
+                "median": 181.56,
+                "p95": 194.17,
+                "p99": 201.46
+              }
+            },
+            {
+              "window": 5,
+              "duration_seconds": 60,
+              "requests": 2744,
+              "accepted": 274400,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4573.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2744,
+                "mean": 174.33,
+                "median": 179.96,
+                "p95": 191.34,
+                "p99": 200.41
+              }
+            },
+            {
+              "window": 6,
+              "duration_seconds": 60,
+              "requests": 2755,
+              "accepted": 275500,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4591.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2755,
+                "mean": 173.76,
+                "median": 179.21,
+                "p95": 190.71,
+                "p99": 196.96
+              }
+            },
+            {
+              "window": 7,
+              "duration_seconds": 60,
+              "requests": 2740,
+              "accepted": 274000,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4566.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2740,
+                "mean": 174.64,
+                "median": 179.98,
+                "p95": 192.72,
+                "p99": 200.21
+              }
+            },
+            {
+              "window": 8,
+              "duration_seconds": 60,
+              "requests": 2740,
+              "accepted": 274000,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4566.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2740,
+                "mean": 174.7,
+                "median": 180.32,
+                "p95": 192.53,
+                "p99": 199.83
+              }
+            },
+            {
+              "window": 9,
+              "duration_seconds": 60,
+              "requests": 2746,
+              "accepted": 274600,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4576.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2746,
+                "mean": 174.27,
+                "median": 179.68,
+                "p95": 192.52,
+                "p99": 198.98
+              }
+            },
+            {
+              "window": 10,
+              "duration_seconds": 60,
+              "requests": 2747,
+              "accepted": 274700,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4578.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2747,
+                "mean": 174.25,
+                "median": 179.59,
+                "p95": 192.49,
+                "p99": 198.75
+              }
+            },
+            {
+              "window": 11,
+              "duration_seconds": 60,
+              "requests": 2738,
+              "accepted": 273800,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4563.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2738,
+                "mean": 174.84,
+                "median": 180.41,
+                "p95": 192.79,
+                "p99": 199.81
+              }
+            },
+            {
+              "window": 12,
+              "duration_seconds": 60,
+              "requests": 2738,
+              "accepted": 273800,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4563.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2738,
+                "mean": 174.81,
+                "median": 180.32,
+                "p95": 193.29,
+                "p99": 198.48
+              }
+            },
+            {
+              "window": 13,
+              "duration_seconds": 60,
+              "requests": 2740,
+              "accepted": 274000,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4566.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2740,
+                "mean": 174.61,
+                "median": 180.24,
+                "p95": 192.79,
+                "p99": 200.66
+              }
+            },
+            {
+              "window": 14,
+              "duration_seconds": 60,
+              "requests": 2743,
+              "accepted": 274300,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4571.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2743,
+                "mean": 174.56,
+                "median": 180.16,
+                "p95": 192.14,
+                "p99": 198.25
+              }
+            },
+            {
+              "window": 15,
+              "duration_seconds": 60,
+              "requests": 2742,
+              "accepted": 274200,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4570.0,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2742,
+                "mean": 174.56,
+                "median": 180.09,
+                "p95": 191.76,
+                "p99": 199.53
+              }
+            },
+            {
+              "window": 16,
+              "duration_seconds": 60,
+              "requests": 2744,
+              "accepted": 274400,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4573.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2744,
+                "mean": 174.39,
+                "median": 179.85,
+                "p95": 192.87,
+                "p99": 199.7
+              }
+            },
+            {
+              "window": 17,
+              "duration_seconds": 60,
+              "requests": 2740,
+              "accepted": 274000,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4566.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2740,
+                "mean": 174.63,
+                "median": 180.27,
+                "p95": 192.41,
+                "p99": 198.68
+              }
+            },
+            {
+              "window": 18,
+              "duration_seconds": 60,
+              "requests": 2747,
+              "accepted": 274700,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4578.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2747,
+                "mean": 174.23,
+                "median": 179.65,
+                "p95": 191.52,
+                "p99": 197.33
+              }
+            },
+            {
+              "window": 19,
+              "duration_seconds": 60,
+              "requests": 2748,
+              "accepted": 274800,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4580.0,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2748,
+                "mean": 174.21,
+                "median": 179.4,
+                "p95": 191.84,
+                "p99": 198.06
+              }
+            },
+            {
+              "window": 20,
+              "duration_seconds": 60,
+              "requests": 2782,
+              "accepted": 278200,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4636.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2782,
+                "mean": 172.19,
+                "median": 177.89,
+                "p95": 188.53,
+                "p99": 194.17
+              }
+            },
+            {
+              "window": 21,
+              "duration_seconds": 60,
+              "requests": 2788,
+              "accepted": 278800,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4646.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2788,
+                "mean": 171.76,
+                "median": 177.34,
+                "p95": 187.3,
+                "p99": 193.05
+              }
+            },
+            {
+              "window": 22,
+              "duration_seconds": 60,
+              "requests": 2786,
+              "accepted": 278600,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4643.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2786,
+                "mean": 171.91,
+                "median": 177.4,
+                "p95": 187.92,
+                "p99": 193.22
+              }
+            },
+            {
+              "window": 23,
+              "duration_seconds": 60,
+              "requests": 2789,
+              "accepted": 278900,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4648.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2789,
+                "mean": 171.77,
+                "median": 177.61,
+                "p95": 187.33,
+                "p99": 193.01
+              }
+            },
+            {
+              "window": 24,
+              "duration_seconds": 60,
+              "requests": 2798,
+              "accepted": 279800,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4663.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2798,
+                "mean": 171.2,
+                "median": 176.81,
+                "p95": 187.0,
+                "p99": 192.61
+              }
+            },
+            {
+              "window": 25,
+              "duration_seconds": 60,
+              "requests": 2795,
+              "accepted": 279500,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4658.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2795,
+                "mean": 171.45,
+                "median": 177.41,
+                "p95": 187.23,
+                "p99": 192.84
+              }
+            },
+            {
+              "window": 26,
+              "duration_seconds": 60,
+              "requests": 2796,
+              "accepted": 279600,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4660.0,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2796,
+                "mean": 171.24,
+                "median": 177.02,
+                "p95": 186.49,
+                "p99": 192.82
+              }
+            },
+            {
+              "window": 27,
+              "duration_seconds": 60,
+              "requests": 2813,
+              "accepted": 281300,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4688.33,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2813,
+                "mean": 170.3,
+                "median": 175.82,
+                "p95": 185.82,
+                "p99": 191.39
+              }
+            },
+            {
+              "window": 28,
+              "duration_seconds": 60,
+              "requests": 2830,
+              "accepted": 283000,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4716.67,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2830,
+                "mean": 169.25,
+                "median": 174.6,
+                "p95": 184.59,
+                "p99": 189.6
+              }
+            },
+            {
+              "window": 29,
+              "duration_seconds": 60,
+              "requests": 2799,
+              "accepted": 279900,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4665.0,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2799,
+                "mean": 171.16,
+                "median": 176.83,
+                "p95": 187.32,
+                "p99": 192.1
+              }
+            },
+            {
+              "window": 30,
+              "duration_seconds": 60,
+              "requests": 2811,
+              "accepted": 281100,
+              "rejected": 0,
+              "failed_requests": 0,
+              "accepted_events_per_second": 4685.0,
+              "event_error_rate": 0.0,
+              "api_latency_ms": {
+                "count": 2811,
+                "mean": 170.81,
+                "median": 176.77,
+                "p95": 186.1,
+                "p99": 191.19
+              }
+            }
+          ]
+        },
+        "drain": {
+          "completed": true,
+          "processed_count_from_aggregate_api": 8257300,
+          "accepted_count": 8257300,
+          "seconds_to_drain": 37.12,
+          "timeout_seconds": 1800
+        },
+        "processing_database_summary": {
+          "processed_events": 8257300,
+          "mean_processing_delay_ms_weighted": 171.17,
+          "per_shard_delay_ms": [
+            {
+              "processed": 4128650,
+              "p50": 170.75,
+              "p95": 194.06,
+              "p99": 580.05
+            },
+            {
+              "processed": 4128650,
+              "p50": 171.33,
+              "p95": 194.76,
+              "p99": 609.59
+            }
+          ]
+        },
+        "application_process_resources": {
+          "processing-0": {
+            "measured_pids": [
+              5444
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 11.23,
+            "peak_rss_mb": 77.18
+          },
+          "ingestion-0": {
+            "measured_pids": [
+              41712
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 23.72,
+            "peak_rss_mb": 69.7
+          },
+          "query-0": {
+            "measured_pids": [
+              44408
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 0.02,
+            "peak_rss_mb": 67.74
+          },
+          "gateway-0": {
+            "measured_pids": [
+              43628
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 16.46,
+            "peak_rss_mb": 96.06
+          },
+          "processing-1": {
+            "measured_pids": [
+              7212
+            ],
+            "process_count": 1,
+            "average_cpu_percent_of_one_core": 10.83,
+            "peak_rss_mb": 78.05
+          }
+        },
+        "notes": [
+          "Kafka consumer lag is not directly sampled by this runner; use Kafka consumer-group tooling separately.",
+          "CPU is average percent of one logical CPU core for each AETHER application process.",
+          "Processing-delay percentiles are reported per PostgreSQL shard, not pooled across shards.",
+          "The event error rate counts rejected events plus every event in a failed batch; HTTP success alone is not treated as full batch acceptance."
+        ]
+      },
+      "kafka_lag": {
+        "samples": 750,
+        "max_observed_group_lag": 6571.0,
+        "last_sample": {
+          "timestamp": "2026-12-24T00:20:30.318573+00:00",
+          "workers": {
+            "processing-0": {
+              "partition_lag": {
+                "3": 0.0,
+                "5": 0.0,
+                "1": 0.0
+              },
+              "total_lag": 0.0,
+              "assigned_partitions": 3
+            },
+            "processing-1": {
+              "partition_lag": {
+                "4": 0.0,
+                "0": 0.0,
+                "2": 0.0
+              },
+              "total_lag": 0.0,
+              "assigned_partitions": 3
+            }
+          }
+        },
+        "sample_file": "C:\\AETHER\\results\\full_suite\\kafka_lag_samples.jsonl"
+      },
+      "log": "C:\\AETHER\\results\\full_suite\\soak_30m.log"
+    }
+  ],
+  "checks": {
+    "preflight": {
+      "services": [
+        "gateway-0",
+        "ingestion-0",
+        "processing-0",
+        "processing-1",
+        "query-0"
+      ],
+      "readyz_status": 200
+    },
+    "idempotency": {
+      "event_type": "fullsuite_idempotency.340d3a67d3",
+      "event_id": "0cd12cd7-9023-444b-b77b-b53ea375eb68",
+      "first_response": {
+        "accepted": [
+          "0cd12cd7-9023-444b-b77b-b53ea375eb68"
+        ],
+        "rejected": []
+      },
+      "second_response": {
+        "accepted": [
+          "0cd12cd7-9023-444b-b77b-b53ea375eb68"
+        ],
+        "rejected": []
+      },
+      "database_rows_across_shards": 1,
+      "passed": true,
+      "interpretation": "One row across both shards after two submissions."
+    },
+    "worker_fault_recovery": {
+      "target": "processing-1",
+      "fault": "forced process-tree kill",
+      "stopped_pid": 36312,
+      "state_absent_during_fault": true,
+      "remaining_worker_metrics_available": true,
+      "remaining_worker_assigned_partitions": 3,
+      "remaining_worker_initial_lag": {
+        "3": 0.0,
+        "5": 0.0,
+        "1": 0.0
+      },
+      "load_during_fault": {
+        "phase": "fault_worker1_down",
+        "wall_seconds_including_drain": 125.5,
+        "duration_seconds": 120,
+        "concurrency": 8,
+        "batch_size": 100,
+        "benchmark_result": {
+          "timestamp": "2026-12-23T23:49:32.219708+00:00",
+          "benchmark": "sustained_load",
+          "event_type": "sustained.8e4ce9bf15",
+          "host": {
+            "platform": "Windows-11-10.0.26200-SP0",
+            "logical_cpus": 16,
+            "ram_gb": 23.7
+          },
+          "configuration": {
+            "duration_seconds": 120,
+            "window_seconds": 60,
+            "client_concurrency": 8,
+            "batch_size": 100,
+            "processing_replicas": "2",
+            "kafka_partitions": "6",
+            "worker_concurrency": "8",
+            "worker_batch_size": "200"
+          },
+          "load": {
+            "actual_seconds": 120.22,
+            "requests": 5268,
+            "accepted": 526800,
+            "rejected": 0,
+            "failed_requests": 0,
+            "accepted_events_per_second": 4382.0,
+            "event_error_rate": 0.0,
+            "windows": [
+              {
+                "window": 1,
+                "duration_seconds": 60,
+                "requests": 2618,
+                "accepted": 261800,
+                "rejected": 0,
+                "failed_requests": 0,
+                "accepted_events_per_second": 4363.33,
+                "event_error_rate": 0.0,
+                "api_latency_ms": {
+                  "count": 2618,
+                  "mean": 181.05,
+                  "median": 187.31,
+                  "p95": 199.42,
+                  "p99": 206.96
+                }
+              },
+              {
+                "window": 2,
+                "duration_seconds": 60,
+                "requests": 2650,
+                "accepted": 265000,
+                "rejected": 0,
+                "failed_requests": 0,
+                "accepted_events_per_second": 4416.67,
+                "event_error_rate": 0.0,
+                "api_latency_ms": {
+                  "count": 2650,
+                  "mean": 181.13,
+                  "median": 186.87,
+                  "p95": 199.65,
+                  "p99": 206.36
+                }
+              }
+            ]
+          },
+          "drain": {
+            "completed": true,
+            "processed_count_from_aggregate_api": 526800,
+            "accepted_count": 526800,
+            "seconds_to_drain": 2.31,
+            "timeout_seconds": 1800
+          },
+          "processing_database_summary": {
+            "processed_events": 526800,
+            "mean_processing_delay_ms_weighted": 348.91,
+            "per_shard_delay_ms": [
+              {
+                "processed": 263400,
+                "p50": 175.21,
+                "p95": 253.9,
+                "p99": 6837.57
+              },
+              {
+                "processed": 263400,
+                "p50": 176.47,
+                "p95": 255.5,
+                "p99": 6857.65
+              }
+            ]
+          },
+          "application_process_resources": {
+            "processing-0": {
+              "measured_pids": [
+                5444
+              ],
+              "process_count": 1,
+              "average_cpu_percent_of_one_core": 25.59,
+              "peak_rss_mb": 79.23
+            },
+            "ingestion-0": {
+              "measured_pids": [
+                41712
+              ],
+              "process_count": 1,
+              "average_cpu_percent_of_one_core": 36.57,
+              "peak_rss_mb": 71.08
+            },
+            "query-0": {
+              "measured_pids": [
+                44408
+              ],
+              "process_count": 1,
+              "average_cpu_percent_of_one_core": 0.06,
+              "peak_rss_mb": 67.66
+            },
+            "gateway-0": {
+              "measured_pids": [
+                43628
+              ],
+              "process_count": 1,
+              "average_cpu_percent_of_one_core": 23.17,
+              "peak_rss_mb": 98.32
+            }
+          },
+          "notes": [
+            "Kafka consumer lag is not directly sampled by this runner; use Kafka consumer-group tooling separately.",
+            "CPU is average percent of one logical CPU core for each AETHER application process.",
+            "Processing-delay percentiles are reported per PostgreSQL shard, not pooled across shards.",
+            "The event error rate counts rejected events plus every event in a failed batch; HTTP success alone is not treated as full batch acceptance."
+          ]
+        },
+        "kafka_lag": {
+          "samples": 27,
+          "max_observed_group_lag": 1006.0,
+          "last_sample": {
+            "timestamp": "2026-12-23T23:49:31.251277+00:00",
+            "workers": {
+              "processing-0": {
+                "partition_lag": {
+                  "3": 27.0,
+                  "4": 31.0,
+                  "5": 33.0,
+                  "0": 31.0,
+                  "1": 48.0,
+                  "2": 41.0
+                },
+                "total_lag": 211.0,
+                "assigned_partitions": 6
+              },
+              "processing-1": {
+                "unavailable": "timed out"
+              }
+            }
+          },
+          "sample_file": "C:\\AETHER\\results\\full_suite\\kafka_lag_samples.jsonl"
+        },
+        "log": "C:\\AETHER\\results\\full_suite\\fault_worker1_down.log"
+      },
+      "worker_restarted": true,
+      "restarted_worker_metrics_available": true,
+      "restarted_worker_assigned_partitions": 0,
+      "restarted_worker_lag": {},
+      "passed": true
+    }
+  },
+  "warnings": [
+    "Kafka lag is sampled from processing-worker Prometheus gauges; these are committed-offset lag estimates.",
+    "This suite does not stop Kafka, PostgreSQL, or Redis.",
+    "A passing worker-failure phase does not prove broker/database failure recovery.",
+    "Per-process RSS is not total system memory and summed peak RSS is not a simultaneous peak."
+  ],
+  "finished_at": "2026-12-24T00:20:30.667057+00:00",
+  "overall_passed": false
+}

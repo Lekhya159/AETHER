@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\AETHER\benchmarks\full_suite.py", line 408, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\AETHER\benchmarks\full_suite.py", line 326, in main
+    summary["checks"]["preflight"] = stack_preflight()
+                                     ^^^^^^^^^^^^^^^^^
+  File "C:\AETHER\benchmarks\full_suite.py", line 69, in stack_preflight
+    response.raise_for_status()
+  File "C:\AETHER\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Server error '503 Service Unavailable' for url 'http://127.0.0.1:8080/readyz'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
