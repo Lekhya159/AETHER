@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package aether.v1;
+
+option go_package = "aether/shared/schemas/pb;pb";
+
+service Ingestion {
+  // Publishes a batch. Each event gets its own result, so partial failure is visible.
+  rpc Publish(PublishRequest) returns (PublishResponse);
+}
+
+message Event {
+  string event_id = 1;       // UUID; generated if empty. Reuse it to retry safely.
+  string event_type = 2;
+  string source = 3;
+  string partition_key = 4;  // used when PARTITION_KEY_FIELD=partition_key
+  string occurred_at = 5;    // RFC 3339; defaults to ingestion time
+  string payload_json = 6;   // JSON object
+}
+
+message PublishRequest {
+  repeated Event events = 1;
+}
+
+message Result {
+  string event_id = 1;
+  bool accepted = 2;  // true only after the broker acknowledged the record
+  string error = 3;
+}
+
+message PublishResponse {
+  repeated Result results = 1;
+}
